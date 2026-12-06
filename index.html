@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Exnova Digital Bot — Demo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><span class="eyebrow">PROTOTIPO · SOLO DEMO</span><h1>EXNOVA DIGITAL BOT</h1><p>EUR/USD · M1 · vencimiento 60 s</p></div>
+  <span class="pill">SIN CONEXIÓN A EXNOVA</span>
+</header>
+<main>
+  <section class="hero card">
+    <div class="hero-top"><span>ÚLTIMA EVALUACIÓN</span><span id="status" class="status neutral">ESPERANDO DATOS</span></div>
+    <div id="signal" class="signal">—</div>
+    <p id="reason">Carga un archivo CSV con velas de un minuto para analizar señales.</p>
+    <div class="stats">
+      <div><small>IMPORTE DEMO</small><strong>5 unidades</strong></div>
+      <div><small>VENCIMIENTO</small><strong>60 segundos</strong></div>
+      <div><small>ESTRATEGIA</small><strong>Strict</strong></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1. Cargar velas M1</h2>
+    <p>Sube un CSV con al menos 220 velas cerradas, en orden cronológico.</p>
+    <label class="upload">Seleccionar CSV<input id="csv" type="file" accept=".csv,text/csv"></label>
+    <p class="hint">Columnas requeridas: <code>time,open,high,low,close</code>. Se ignoran las velas incompletas; carga solo velas cerradas.</p>
+    <div id="fileinfo" class="fileinfo">Ningún archivo cargado.</div>
+    <button id="analyze" disabled>Analizar última vela cerrada</button>
+  </section>
+
+  <section class="card">
+    <h2>2. Reglas estrictas</h2>
+    <ul>
+      <li>CALL: cierre sobre EMA 200, EMA 9 sobre EMA 21, RSI 50–68, MACD alcista y vela verde.</li>
+      <li>PUT: cierre bajo EMA 200, EMA 9 bajo EMA 21, RSI 32–50, MACD bajista y vela roja.</li>
+      <li>Si falta una confirmación, la señal será ESPERAR.</li>
+      <li>No se ejecutan operaciones ni se conecta a Exnova.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>3. Registro de pruebas</h2>
+    <p>Registra manualmente el resultado de cada operación demo para evaluar el sistema.</p>
+    <div class="row">
+      <button class="secondary" id="win">Registrar acierto</button>
+      <button class="secondary" id="loss">Registrar pérdida</button>
+    </div>
+    <div class="stats compact">
+      <div><small>OPERACIONES</small><strong id="total">0</strong></div>
+      <div><small>ACIERTOS</small><strong id="wins">0</strong></div>
+      <div><small>PRECISIÓN</small><strong id="rate">—</strong></div>
+    </div>
+    <button class="text-button" id="reset">Borrar registro local</button>
+  </section>
+  <footer>Herramienta educativa de análisis. No es un asesor financiero. Las señales no garantizan resultados. Usa solo cuenta demo.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
